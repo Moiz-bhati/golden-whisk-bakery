@@ -1,0 +1,1 @@
+export default ({items,active,onChange})=><div className="filters">{items.map(c=><button key={c} className={c===active?'btn':'btn light'} aria-pressed={c===active} onClick={()=>onChange(c)}>{c}</button>)}</div>;

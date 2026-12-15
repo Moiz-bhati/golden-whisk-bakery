@@ -1,0 +1,16 @@
+import {useState} from 'react';import {Link} from 'react-router-dom';
+import {Leaf,Heart,Palette,Clock} from 'lucide-react';
+import {products,categories,photos,img} from '../data/products';
+import {Img,Title,ProductCard} from '../components/shared';
+export default function Home(){const[sent,setSent]=useState(false);
+return <>
+<section className="hero"><Img eager src={img(photos.shop,1600)} alt="Fresh baking inside an artisan bakery"/><div><h1>A Little Taste of Happiness.</h1><p>Freshly baked delights, handcrafted with love and the finest ingredients.</p><Link className="btn gold" to="/menu">Explore Our Menu</Link> <Link className="btn light" to="/cart">Order Now</Link></div></section>
+<section><Title>What are you craving?</Title><div className="cats">{categories.map((c,i)=><Link key={c} to={`/menu?category=${c}`}><Img src={img(photos[['cake','cup','croissant','cookie','bread'][i]],400)} alt={c}/><span>{c}</span></Link>)}</div></section>
+<section><Title sub="The ones our regulars come back for.">Bestsellers</Title><div className="grid">{products.slice(0,6).map(p=><ProductCard key={p.id} p={p}/>)}</div></section>
+<section className="banner"><h2>Make Every Celebration Sweeter.</h2><p>Birthdays, weddings and family gatherings, designed your way.</p><Link className="btn gold" to="/custom-cakes">Design your cake</Link></section>
+<section className="split"><Img src={img(photos.roll)} alt="Freshly glazed cinnamon rolls"/><div><h2>Baked by hand, every morning</h2><p>The Golden Whisk began with one oven and a family recipe book. We still mix in small batches, so what you take home was made that day.</p><Link className="btn" to="/about">Our story</Link></div></section>
+<section><Title>Why choose us</Title><div className="why">{[[Leaf,'Fresh Ingredients','Real butter, fresh cream and seasonal fruit.'],[Heart,'Handcrafted with Love','Shaped and finished by hand in small batches.'],[Palette,'Custom Designs','Cakes planned around your theme.'],[Clock,'Freshly Baked Daily','Our ovens start before sunrise.']].map(([I,t,d])=><div key={t}><I/><h3>{t}</h3><p>{d}</p></div>)}</div></section>
+<section><Title sub="Sample testimonials for demonstration.">Kind words</Title><div className="grid">{[['The strawberry cake was light, fresh and gone in minutes.','Ayesha, demo customer'],['Our morning croissants are now a family habit.','Bilal, demo customer'],['The cupcakes matched our event theme beautifully.','Sana, demo customer']].map(([q,n])=><blockquote key={n}><p>“{q}”</p><cite>{n}</cite></blockquote>)}</div></section>
+<section><Title>From our counter</Title><div className="gallery">{['macaron','cup2','loaf','choc','cookie2','party'].map(k=><Img key={k} src={img(photos[k],400)} alt={`Bakery gallery: ${k.replace('2','')}`}/>)}</div></section>
+<section className="news"><h2>Fresh news from the oven</h2>{sent?<p role="status">Thanks! This is a demo, so your email was not stored or sent.</p>:<form onSubmit={e=>{e.preventDefault();setSent(true)}}><input type="email" required aria-label="Email address" placeholder="Your email"/><button className="btn">Subscribe</button></form>}</section>
+</>}
